@@ -2,16 +2,16 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Mr.Seaning</title>
-    <link>https://blog.seaning.com/</link>
+    <link>https://mrseaning.github.io/</link>
     <description>没有</description>
     <language>zh-cn</language>
     <generator>Gridea Pro</generator>
     <lastBuildDate>Wed, 15 Jul 2026 17:10:39 +0800</lastBuildDate>
-    <atom:link href="https://blog.seaning.com/feed.xml" rel="self" type="application/rss+xml"></atom:link>
+    <atom:link href="https://mrseaning.github.io/feed.xml" rel="self" type="application/rss+xml"></atom:link>
     <item>
       <title>念念不忘，必有回响 —— Gridea Pro，我们回来了</title>
-      <link>https://blog.seaning.com/post/hello-gridea-pro/</link>
-      <guid isPermaLink="true">https://blog.seaning.com/post/hello-gridea-pro/</guid>
+      <link>https://mrseaning.github.io/post/hello-gridea-pro/</link>
+      <guid isPermaLink="true">https://mrseaning.github.io/post/hello-gridea-pro/</guid>
       <pubDate>Wed, 15 Jul 2026 17:02:18 +0800</pubDate>
       <description><![CDATA[<p>你好，欢迎来到 <strong>Gridea Pro</strong>。</p>
 <p>如果你正在读这篇文章，说明你已经迈出了最重要的一步——决定拥有一个属于自己的博客。</p>
@@ -55,7 +55,7 @@
 <p>这篇文章是你博客里的第一篇内容，你可以随时编辑或删除它。</p>
 <p>但在删除之前，不妨先试试：点击右上角的「+」按钮，新建一篇文章，随便写点什么。不需要想标题，不需要纠结排版，就写下你现在脑海里的一个想法。哪怕只有一句话。</p>
 <p><strong>最好的博客，是从第一篇开始的。</strong></p>
-<p>准备好发布了？下一篇「<a href="https://blog.seaning.com/post/quick-start">快速上手指南</a>」会带你 5 分钟内把博客发布到互联网上。</p>
+<p>准备好发布了？下一篇「<a href="https://mrseaning.github.io/post/quick-start">快速上手指南</a>」会带你 5 分钟内把博客发布到互联网上。</p>
 <hr />
 <p>有任何问题或建议，欢迎到 <a href="https://github.com/Gridea-Pro/gridea-pro">GitHub</a> 提交 Issue，我们会认真回复每一条反馈。</p>
 <p>祝你写作愉快。</p>
@@ -65,8 +65,8 @@
     </item>
     <item>
       <title>Gridea Pro 完全上手指南 —— 从写作到发布，一篇搞定</title>
-      <link>https://blog.seaning.com/post/quick-start/</link>
-      <guid isPermaLink="true">https://blog.seaning.com/post/quick-start/</guid>
+      <link>https://mrseaning.github.io/post/quick-start/</link>
+      <guid isPermaLink="true">https://mrseaning.github.io/post/quick-start/</guid>
       <pubDate>Wed, 15 Jul 2026 17:01:18 +0800</pubDate>
       <description><![CDATA[<p>这篇指南会带你一步一步熟悉 Gridea Pro 的界面和操作，从写第一篇文章到把博客发布到互联网上。</p>
 <!-- more -->
@@ -270,8 +270,8 @@
     </item>
     <item>
       <title>都 2026 年了，我们为什么还要写博客</title>
-      <link>https://blog.seaning.com/post/why-we-write/</link>
-      <guid isPermaLink="true">https://blog.seaning.com/post/why-we-write/</guid>
+      <link>https://mrseaning.github.io/post/why-we-write/</link>
+      <guid isPermaLink="true">https://mrseaning.github.io/post/why-we-write/</guid>
       <pubDate>Wed, 15 Jul 2026 17:00:18 +0800</pubDate>
       <description><![CDATA[<p>你有没有过这样的时刻——</p>
 <p>某天深夜，突然想起一个很久没联系的人，想跟他说点什么，却发现你们之间已经隔了太多年的空白，连开口的理由都找不到了。</p>
@@ -330,8 +330,8 @@
     </item>
     <item>
       <title>独立博客没有死，正在死的是平庸的博客</title>
-      <link>https://blog.seaning.com/post/indie-blog-is-not-dead/</link>
-      <guid isPermaLink="true">https://blog.seaning.com/post/indie-blog-is-not-dead/</guid>
+      <link>https://mrseaning.github.io/post/indie-blog-is-not-dead/</link>
+      <guid isPermaLink="true">https://mrseaning.github.io/post/indie-blog-is-not-dead/</guid>
       <pubDate>Wed, 15 Jul 2026 16:59:18 +0800</pubDate>
       <description><![CDATA[<p>你可能听过很多次这样的说法：&ldquo;博客已经过时了&rdquo;、&ldquo;现在谁还看博客&rdquo;、&ldquo;有公众号和小红书就够了&rdquo;。</p>
 <p>但事实是——2026 年的今天，全球有超过 6 亿个博客，每天产生 750 万篇新文章，77% 的互联网用户仍然在定期阅读博客。</p>
@@ -415,8 +415,8 @@
     </item>
     <item>
       <title>我为什么复活了 Gridea —— 每个想写点什么的人，都值得一个更简单的开始</title>
-      <link>https://blog.seaning.com/post/why-i-revived-gridea/</link>
-      <guid isPermaLink="true">https://blog.seaning.com/post/why-i-revived-gridea/</guid>
+      <link>https://mrseaning.github.io/post/why-i-revived-gridea/</link>
+      <guid isPermaLink="true">https://mrseaning.github.io/post/why-i-revived-gridea/</guid>
       <pubDate>Wed, 15 Jul 2026 16:58:18 +0800</pubDate>
       <description><![CDATA[<p>2022 年 5 月 17 日，Gridea 发布了它的最后一个版本 v0.9.3。</p>
 <p>此后，再也没有更新过。Issues 无人回复，PR 无人合并。一个曾经帮助 28,000 多位用户搭建了自己博客的工具，就这样安静地停在了那里。</p>

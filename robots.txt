@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://blog.seaning.com/sitemap.xml
+Sitemap: https://mrseaning.github.io/sitemap.xml
