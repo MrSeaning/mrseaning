@@ -1,0 +1,598 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+        content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=0, width=device-width" />
+    <meta name="renderer" content="webkit">
+    <meta name="format-detection" content="telephone=no, email=no, address=no">
+
+    <title>读书的最大意义是什么？ | Mr.Seaning</title>
+
+    
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#292a2d" media="(prefers-color-scheme: dark)">
+
+    
+    <link rel="shortcut icon" href="/media/images/favicon.ico">
+<link rel="stylesheet" href="/styles/main.min.css">
+
+    
+    <style>:root{--accent-color:#28df99;}</style>
+    
+
+    <script>
+    // 自动为所有 target="_blank" 的链接添加 rel="noopener noreferrer"
+    document.addEventListener('DOMContentLoaded', function() {
+        var links = document.querySelectorAll('a[target="_blank"]');
+        links.forEach(function(link) {
+            var rel = link.getAttribute('rel') || '';
+            if (rel.indexOf('noopener') === -1) {
+                rel += ' noopener';
+            }
+            if (rel.indexOf('noreferrer') === -1) {
+                rel += ' noreferrer';
+            }
+            link.setAttribute('rel', rel.trim());
+        });
+    });
+</script>
+
+
+
+    <script>
+    // declaraction of document.ready() function.
+    (function () {
+        var ie = !!(window.attachEvent && !window.opera);
+        var wk = /webkit\/(\d+)/i.test(navigator.userAgent) && (RegExp.$1 < 525);
+        var fn = [];
+        var run = function () {
+            for (var i = 0; i < fn.length; i++) fn[i]();
+        };
+        var d = document;
+        d.ready = function (f) {
+            if (!ie && !wk && d.addEventListener)
+                return d.addEventListener('DOMContentLoaded', f, false);
+            if (fn.push(f) > 1) return;
+            if (ie)
+                (function () {
+                    try {
+                        d.documentElement.doScroll('left');
+                        run();
+                    } catch (err) {
+                        setTimeout(arguments.callee, 0);
+                    }
+                })();
+            else if (wk)
+                var t = setInterval(function () {
+                    if (/^(loaded|complete)$/.test(d.readyState))
+                        clearInterval(t), run();
+                }, 0);
+        };
+    })();
+
+
+    document.ready(
+        function () {
+            var _Blog = window._Blog || {};
+
+            const getSystemTheme = () => {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    return 'dark';
+                }
+                return 'light';
+            };
+
+            const configDefault = 'light';
+            const currentTheme = window.localStorage && window.localStorage.getItem('theme');
+            const initialTheme = currentTheme || configDefault || getSystemTheme();
+            const isDark = initialTheme === 'dark';
+
+            const updateButtons = (dark) => {
+                const sunBtn = document.getElementById("theme-toggle-sun");
+                const moonBtn = document.getElementById("theme-toggle-moon");
+                const mobileSunBtn = document.getElementById("mobile-theme-toggle-sun");
+                const mobileMoonBtn = document.getElementById("mobile-theme-toggle-moon");
+
+                if (dark) {
+                    if (sunBtn) sunBtn.style.display = 'none';
+                    if (moonBtn) moonBtn.style.display = 'inline-block';
+                    if (mobileSunBtn) mobileSunBtn.style.display = 'none';
+                    if (mobileMoonBtn) mobileMoonBtn.style.display = 'inline-block';
+                } else {
+                    if (sunBtn) sunBtn.style.display = 'inline-block';
+                    if (moonBtn) moonBtn.style.display = 'none';
+                    if (mobileSunBtn) mobileSunBtn.style.display = 'inline-block';
+                    if (mobileMoonBtn) mobileMoonBtn.style.display = 'none';
+                }
+            };
+
+            const updateThemeColor = (dark) => {
+                const themeColor = dark ? '#292a2d' : '#ffffff';
+                const metaTags = document.querySelectorAll('meta[name="theme-color"]');
+                if (metaTags.length > 0) {
+                    // 保留第一个，移除其他的，避免重复
+                    for (let i = 1; i < metaTags.length; i++) {
+                        metaTags[i].remove();
+                    }
+                    metaTags[0].setAttribute('content', themeColor);
+                    metaTags[0].removeAttribute('media');
+                } else {
+                    const meta = document.createElement('meta');
+                    meta.name = 'theme-color';
+                    meta.content = themeColor;
+                    document.head.appendChild(meta);
+                }
+            };
+
+            const applyTheme = (dark) => {
+                const body = document.getElementsByTagName('body')[0];
+                if (dark) {
+                    body.classList.add('dark-theme');
+                } else {
+                    body.classList.remove('dark-theme');
+                }
+                updateButtons(dark);
+                updateThemeColor(dark);
+            };
+
+            // Initial application
+            applyTheme(isDark);
+            if (!currentTheme) {
+                window.localStorage && window.localStorage.setItem('theme', initialTheme);
+            }
+
+            _Blog.toggleTheme = function () {
+                const toggleFunc = (e) => {
+                    // Prevent bubbling if needed, though buttons are distinct now
+                    if (e) e.stopPropagation();
+
+                    const body = document.getElementsByTagName('body')[0];
+                    const isCurrentlyDark = body.classList.contains('dark-theme');
+
+                    if (isCurrentlyDark) {
+                        body.classList.remove('dark-theme');
+                        updateButtons(false);
+                        window.localStorage && window.localStorage.setItem('theme', 'light');
+                    } else {
+                        body.classList.add('dark-theme');
+                        updateButtons(true);
+                        window.localStorage && window.localStorage.setItem('theme', 'dark');
+                    }
+                };
+
+                const sunBtn = document.getElementById("theme-toggle-sun");
+                const moonBtn = document.getElementById("theme-toggle-moon");
+                const mobileSunBtn = document.getElementById("mobile-theme-toggle-sun");
+                const mobileMoonBtn = document.getElementById("mobile-theme-toggle-moon");
+
+                if (sunBtn) sunBtn.addEventListener('click', toggleFunc);
+                if (moonBtn) moonBtn.addEventListener('click', toggleFunc);
+                if (mobileSunBtn) mobileSunBtn.addEventListener('click', toggleFunc);
+                if (mobileMoonBtn) mobileMoonBtn.addEventListener('click', toggleFunc);
+            };
+            _Blog.toggleTheme();
+
+            if (window.matchMedia && !configDefault) {
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+                    const newTheme = e.matches ? 'dark' : 'light';
+                    applyTheme(e.matches);
+                    window.localStorage && window.localStorage.setItem('theme', newTheme);
+                });
+            }
+        }
+    );
+</script>
+
+<script>
+    // Reading Progress Component
+    document.addEventListener('DOMContentLoaded', () => {
+        const progressValue = document.querySelector('.reading-value');
+        const progressCircle = document.querySelector('.progress-ring__circle');
+        const container = document.querySelector('.reading-progress-container');
+
+        // Exit if elements don't exist (e.g., not on a post page)
+        if (!progressValue || !progressCircle || !container) {
+            return;
+        }
+
+        // SVG Circle setup
+        const radius = progressCircle.r.baseVal.value;
+        const circumference = 2 * Math.PI * radius;
+
+        progressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
+        progressCircle.style.strokeDashoffset = circumference;
+
+        function setProgress(percent) {
+            const safePercent = Math.min(100, Math.max(0, percent));
+            progressValue.textContent = `${Math.round(safePercent)}%`;
+            const offset = circumference - (safePercent / 100) * circumference;
+            progressCircle.style.strokeDashoffset = offset;
+        }
+
+        function onScroll() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+            if (scrollHeight <= 0) {
+                setProgress(0);
+                return;
+            }
+
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            setProgress(scrollPercent);
+
+            // Show/Hide logic: Show if scrolled more than 100px
+            if (scrollTop > 100) {
+                container.classList.add('show');
+            } else {
+                container.classList.remove('show');
+            }
+        }
+
+        // Initialize
+        onScroll();
+
+        // Listen for scroll events
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        // Recalculate on resize
+        window.addEventListener('resize', onScroll);
+    });
+</script>
+
+
+
+
+    
+
+    
+<meta name="description" content="“教授，您说读书真的有意义吗？” 小伙子背着个巨大的登山包，在山路上满头大汗地走着，紧跟着他又抱怨道：“这山里的人，之前世世代代也没读书，不一样过日子？我觉得送书给他们，纯粹是咱们这些志愿者自我感动&amp;hellip;&amp;hellip;” 教授听到了小伙子在身后的嘀咕，没说话，他戴着遮阳帽，肩上也背着一个大包，眼下这段山路陡峭，车开不上来，只能靠人力把书籍送到山顶的村子里，两人又走了几十米，教授开口了：“年轻人，读书&amp;hellip;">
+<link rel="canonical" href="https://blog.seaning.com/post/what-is-the-greatest-meaning-of-reading/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"读书的最大意义是什么？","url":"https://blog.seaning.com/post/what-is-the-greatest-meaning-of-reading/","description":"“教授，您说读书真的有意义吗？” 小伙子背着个巨大的登山包，在山路上满头大汗地走着，紧跟着他又抱怨道：“这山里的人，之前世世代代也没读书，不一样过日子？我觉得送书给他们，纯粹是咱们这些志愿者自我感动\u0026hellip;\u0026hellip;” 教授听到了小伙子在身后的嘀咕，没说话，他戴着遮阳帽，肩上也背着一个大包，眼下这段山路陡峭，车开不上来，只能靠人力把书籍送到山顶的村子里，两人又走了几十米，教授开口了：“年轻人，读书\u0026hellip;","datePublished":"2026-07-19T09:09:38+08:00","dateModified":"2026-07-19T01:20:08+08:00","author":{"@type":"Person","name":"Mr.Seaning","url":"https://blog.seaning.com/"},"publisher":{"@type":"Organization","name":"Mr.Seaning"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://blog.seaning.com","name":"Mr.Seaning","position":1},{"@type":"ListItem","item":"https://blog.seaning.com/post/what-is-the-greatest-meaning-of-reading/","name":"读书的最大意义是什么？","position":2}]}</script>
+<meta property="og:title" content="读书的最大意义是什么？">
+<meta property="og:description" content="“教授，您说读书真的有意义吗？” 小伙子背着个巨大的登山包，在山路上满头大汗地走着，紧跟着他又抱怨道：“这山里的人，之前世世代代也没读书，不一样过日子？我觉得送书给他们，纯粹是咱们这些志愿者自我感动&amp;hellip;&amp;hellip;” 教授听到了小伙子在身后的嘀咕，没说话，他戴着遮阳帽，肩上也背着一个大包，眼下这段山路陡峭，车开不上来，只能靠人力把书籍送到山顶的村子里，两人又走了几十米，教授开口了：“年轻人，读书&amp;hellip;">
+<meta property="og:url" content="https://blog.seaning.com/post/what-is-the-greatest-meaning-of-reading/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mr.Seaning">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://blog.seaning.com/post/what-is-the-greatest-meaning-of-reading/">
+<meta name="twitter:title" content="读书的最大意义是什么？">
+<meta name="twitter:description" content="“教授，您说读书真的有意义吗？” 小伙子背着个巨大的登山包，在山路上满头大汗地走着，紧跟着他又抱怨道：“这山里的人，之前世世代代也没读书，不一样过日子？我觉得送书给他们，纯粹是咱们这些志愿者自我感动&amp;hellip;&amp;hellip;” 教授听到了小伙子在身后的嘀咕，没说话，他戴着遮阳帽，肩上也背着一个大包，眼下这段山路陡峭，车开不上来，只能靠人力把书籍送到山顶的村子里，两人又走了几十米，教授开口了：“年轻人，读书&amp;hellip;">
+</head>
+
+    <body>
+
+        <script>
+    (function () {
+        const getSystemTheme = () => {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                return 'dark';
+            }
+            return 'light';
+        };
+
+        const configDefault = 'light';
+        const savedTheme = localStorage.getItem('theme');
+        const theme = savedTheme || configDefault || getSystemTheme();
+
+        if (theme === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
+<header class="mod-head">
+    <div class="mod-head__left">
+        <div class="mod-head__logo">
+            <a href="/">
+                
+                
+                    <img class="avatar" alt="avatar" src="/images/theme/tx.jpg">
+                
+            </a>
+        </div>
+    </div>
+
+    <div class="mod-head__right">
+        <span>
+            <button id="theme-toggle-sun" class="tiptap-button theme-toggle-sun" aria-label="Switch to dark mode">
+                <svg width="18" height="18" class="tiptap-button-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 1C12.5523 1 13 1.44772 13 2V4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4V2C11 1.44772 11.4477 1 12 1Z" fill="currentColor"></path>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9Z" fill="currentColor"></path>
+                    <path d="M13 20C13 19.4477 12.5523 19 12 19C11.4477 19 11 19.4477 11 20V22C11 22.5523 11.4477 23 12 23C12.5523 23 13 22.5523 13 22V20Z" fill="currentColor"></path>
+                    <path d="M4.22282 4.22289C4.61335 3.83236 5.24651 3.83236 5.63704 4.22289L7.04704 5.63289C7.43756 6.02341 7.43756 6.65658 7.04704 7.0471C6.65651 7.43762 6.02335 7.43762 5.63283 7.0471L4.22282 5.6371C3.8323 5.24658 3.8323 4.61341 4.22282 4.22289Z" fill="currentColor"></path>
+                    <path d="M18.367 16.9529C17.9765 16.5623 17.3433 16.5623 16.9528 16.9529C16.5623 17.3434 16.5623 17.9766 16.9528 18.3671L18.3628 19.7771C18.7533 20.1676 19.3865 20.1676 19.777 19.7771C20.1675 19.3866 20.1675 18.7534 19.777 18.3629L18.367 16.9529Z" fill="currentColor"></path>
+                    <path d="M1 12C1 11.4477 1.44772 11 2 11H4C4.55228 11 5 11.4477 5 12C5 12.5523 4.55228 13 4 13H2C1.44772 13 1 12.5523 1 12Z" fill="currentColor"></path>
+                    <path d="M20 11C19.4477 11 19 11.4477 19 12C19 12.5523 19.4477 13 20 13H22C22.5523 13 23 12.5523 23 12C23 11.4477 22.5523 11 22 11H20Z" fill="currentColor"></path>
+                    <path d="M7.04704 16.9529C7.43756 17.3434 7.43756 17.9766 7.04704 18.3671L5.63704 19.7771C5.24651 20.1676 4.61335 20.1676 4.22282 19.7771C3.8323 19.3866 3.8323 18.7534 4.22283 18.3629L5.63283 16.9529C6.02335 16.5623 6.65651 16.5623 7.04704 16.9529Z" fill="currentColor"></path>
+                    <path d="M19.777 5.6371C20.1675 5.24657 20.1675 4.61341 19.777 4.22289C19.3865 3.83236 18.7533 3.83236 18.3628 4.22289L16.9528 5.63289C16.5623 6.02341 16.5623 6.65658 16.9528 7.0471C17.3433 7.43762 17.9765 7.43762 18.367 7.0471L19.777 5.6371Z" fill="currentColor"></path>
+                </svg>
+            </button>
+            <button id="theme-toggle-moon" class="tiptap-button theme-toggle-moon" aria-label="Switch to light mode">
+                <svg width="18" height="18" class="tiptap-button-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C10.0222 2 8.08879 2.58649 6.4443 3.6853C4.79981 4.78412 3.51809 6.3459 2.76121 8.17317C2.00433 10.0004 1.8063 12.0111 2.19215 13.9509C2.578 15.8907 3.53041 17.6725 4.92894 19.0711C6.32746 20.4696 8.10929 21.422 10.0491 21.8079C11.9889 22.1937 13.9996 21.9957 15.8268 21.2388C17.6541 20.4819 19.2159 19.2002 20.3147 17.5557C21.4135 15.9112 22 13.9778 22 12C22 11.5955 21.7564 11.2309 21.3827 11.0761C21.009 10.9213 20.5789 11.0069 20.2929 11.2929C19.287 12.2988 17.9226 12.864 16.5 12.864C15.0774 12.864 13.713 12.2988 12.7071 11.2929C11.7012 10.287 11.136 8.92261 11.136 7.5C11.136 6.07739 11.7012 4.71304 12.7071 3.70711C12.9931 3.42111 13.0787 2.99099 12.9239 2.61732C12.7691 2.24364 12.4045 2 12 2ZM7.55544 5.34824C8.27036 4.87055 9.05353 4.51389 9.87357 4.28778C9.39271 5.27979 9.13604 6.37666 9.13604 7.5C9.13604 9.45304 9.91189 11.3261 11.2929 12.7071C12.6739 14.0881 14.547 14.864 16.5 14.864C17.6233 14.864 18.7202 14.6073 19.7122 14.1264C19.4861 14.9465 19.1295 15.7296 18.6518 16.4446C17.7727 17.7602 16.5233 18.7855 15.0615 19.391C13.5997 19.9965 11.9911 20.155 10.4393 19.8463C8.88743 19.5376 7.46197 18.7757 6.34315 17.6569C5.21447 16.538 4.4624 15.1126 4.15372 13.5607C3.84504 12.0089 4.00347 10.4003 4.60897 8.93853C5.21447 7.47672 6.23985 6.22729 7.55544 5.34824Z" fill="currentColor"></path>
+                    <path d="M19 2C19.5523 2 20 2.44772 20 3V4H21C21.5523 4 22 4.44772 22 5C22 5.55228 21.5523 6 21 6H20V7C20 7.55228 19.5523 8 19 8C18.4477 8 18 7.55228 18 7V6H17C16.4477 6 16 5.55228 16 5C16 4.44772 16.4477 4 17 4H18V3C18 2.44772 18.4477 2 19 2Z" fill="currentColor"></path>
+                </svg>
+            </button>
+        </span>
+    </div>
+</header>
+<!-- <a href="#" id="back-to-top" style="display: inline;"> ^ </a> -->
+
+            <article class="mod-post mod-post__type-post">
+                <header>
+                    <h1 class="mod-post__title">
+                        读书的最大意义是什么？
+                    </h1>
+                </header>
+
+                <div class="mod-post__meta">
+                    <time datetime="2026-07-19">
+                        2026-07-19
+                    </time> • 5 分钟阅读 •
+                        
+                </div>
+
+
+
+                <div class="mod-post__entry wzulli">
+                    
+                            <p>“教授，您说读书真的有意义吗？” 小伙子背着个巨大的登山包，在山路上满头大汗地走着，紧跟着他又抱怨道：“这山里的人，之前世世代代也没读书，不一样过日子？我觉得送书给他们，纯粹是咱们这些志愿者自我感动&hellip;&hellip;”</p>
+<p>教授听到了小伙子在身后的嘀咕，没说话，他戴着遮阳帽，肩上也背着一个大包，眼下这段山路陡峭，车开不上来，只能靠人力把书籍送到山顶的村子里，两人又走了几十米，教授开口了：“年轻人，读书很有必要，因为文字能给人根本性的指向。”</p>
+<p>小伙子虽然年轻，但体力远不及教授，他把遮阳帽摘下来扇了扇风，咧嘴：“您说说，啥叫根本性的指向？”</p>
+<p>教授继续迈步走着：“美国有个哲学家，叫丹尼特，他曾经讲过一个有趣的故事，说在这世界某个地方的监狱里，有一个性情古怪的狱卒，他特别喜欢捉弄自己的犯人，每当深夜大家都睡着之际，这个狱卒就会把每个人的牢门都偷偷打开，然后，等到犯人们睡醒之前，再又把牢门锁上，以故意制造一种你们这些犯人本来可以得到自由，但你们却愚蠢地睡着了，所以还依然被关在这的遗憾，进而让犯人们被懊悔折磨。”</p>
+<p>小伙子把帽子戴上，撇嘴：“啧，这个狱卒好变态，不过，如果这些犯人在事后知情的话，肯定会懊悔的吧？”</p>
+<p>教授笑了：“然而，丹尼特认为犯人们不该懊悔，我也同意他。”</p>
+<p>小伙子：“为什么？”</p>
+<p>“因为当犯人们睡着的时候，他们对牢门被打开了这个事实一无所知，所以他们并没有被置于那种可以获得自由的因果背景之中，对于他们的感知来说，因是不存在的，自然也不需要为错误的果而悔恨。” 教授说到这，用手指点了点自己的太阳穴：“反过来讲，一个人如果想要做出明智的选择，就要让自己置于清晰的因果背景之中，明确地了解自己的行为会在当下指向怎样的结果，但事实上，一个人在很多种情况下会被排除在因果背景之外进而犯蠢&hellip;”</p>
+<p>小伙子凑近了问：“什么情况下人会被排除在因果背景之外？”</p>
+<p>教授：“这个人可能因为睡着了或晕倒了而无法感知外界，也可能因为被人蒙蔽和误导而失去判断依据，还有一种很常见的情况，那就是他不阅读，难以理解抽象概念，更无法以抽象概念为基础进行推理，对于这些人来说，因果背景同样消失了。”</p>
+<p>小伙子耸肩摊手，挑起一侧眉毛：“为什么？为什么不阅读因果背景就消失了？”</p>
+<p>教授紧了紧背包，继续向上走着：“这是一个很有意思的人类学现象，曾经有个俄国学者，名叫亚历山大·罗曼诺维奇·卢里亚，1931年，他在考察过程中和一位从不使用文字的农民有过一段对话，是关于熊的。”</p>
+<p>小伙子：“嗯嗯，您接着说。”</p>
+<p>教授：“俄国学者就问这位农民，在遥远且下雪的北方，所有的熊都是白色的，新地岛位于遥远的北方并总是下雪，所以那里的熊是什么颜色？”</p>
+<p>小伙子：“白色呗。”</p>
+<p>教授：“然而，那位农民却说他不知道。”</p>
+<p>小伙子又忍不住耸肩摊手：“这有啥不知道的？！前提都这么清楚了！”</p>
+<p>教授抬手打断小伙子，示意让他等自己把话说完：“那位俄国学者又把刚才的信息重复了一边，并再次询问新地岛的熊是什么颜色，农民依然说他不知道，并且表示他曾经见过黑色的熊，可没见过其他颜色的，每个地方都有当地的动物，如果那的熊是白的，那就是白的，如果是黄的，那就是黄的。”</p>
+<p>小伙子表情困惑地沉默了。</p>
+<p>“当这位俄国学者最后一次询问这位农民，新地岛的熊是什么颜色时，这位农民终于说出了意味深长的那句话，他说他们只聊见过的东西，不聊没见过的东西。” 说到这，教授转头看着小伙子，表情严肃：“事实上，这位不识字的农民直白地说出了其本人的思维习惯，那就是他们往往只谈论自己感官范围之内的事物，而不习惯依赖看不见摸不着的抽象概念进行推理，这种思维习惯恰恰是单纯地使用口语却不做阅读导致的。”</p>
+<p>小伙子紧走了两步，挡在教授前边：“为什么？为什么呢？为什么单纯地使用口语就会让人难以理解抽象概念？”</p>
+<p>教授绕开小伙子，继续往山上走：“因为人的大脑是非常耗能的，所以它倾向于用省力的方式运转，口语的本质是空气震动，转瞬即逝，无法留存，所以它描述的东西最好是即时的，最好是那种人的感官能马上接触到的事实，这样目的和手段才匹配，如果想通过口语描述看不见摸不着的复杂抽象概念，人就需要凭空记忆并演绎那些内容，而这是很消耗脑力的，人类的习惯不倾向于这么做。”</p>
+<p>小伙子赶紧跟了上来：“我还是不明白您的意思&hellip;&hellip;”</p>
+<p>教授：“577乘以356等于多少？别用计算器，口算告诉我结果。”</p>
+<p>小伙子满头是汗，结巴起来：“这&hellip;这&hellip;我&hellip;&hellip;”</p>
+<p>教授笑了：“算不出来吧？想口算就得出结果，你需要凭空记住很多位数字，并对其运算才行，但现在如果你找张纸，用笔列出竖式来一步一步地算，最后得出结果就不难，因为你用符号联想代替了凭空记忆，这样理解复杂问题的难度就大大降低了。”</p>
+<p>小伙子想了想：“还真是&hellip;！”</p>
+<p>教授继续往山上走：“阿拉伯数字是一套符号联想系统，文字也是一套符号联想系统，当人们使用这个系统时，就能释放大脑的内存，那些看不见摸不着的复杂抽象概念，就能够被更好的理解。”</p>
+<p>“您能举几个例子吗？”</p>
+<p>“当然可以。”教授一边走，一边指着山路上的风景说：“你看，我可以指着一棵树说这是一棵树，指着一块石头说这是一块石头，但我要指着什么东西说这是社会主义呢？我又该指着什么东西说这是新民主主义革命？”</p>
+<p>小伙子捏着下巴想了想，说：“是啊，这些都是抽象概念，看不见摸不着，没法指给人看。”</p>
+<p>教授：“你说到点子上了，一个人想要理解这些抽象概念，往往需要从很多事情和现象中去提取共性，然后再对其总结和感受，这样才能将之理解，但是承载这抽象概念的事情和现象，往往都在人的感官范围以外，它们有些发生在过去的历史中，有些发生在世界的另一边，想单纯地靠看得见摸得着的东西就理解这复杂而庞大的抽象概念，几乎不可能。”</p>
+<p>小伙子：“所以，我们可以靠读书来理解这些概念，对不对？”</p>
+<p>教授继续走着，点了一下头：“嗯，当一个人阅读的时候，那些宏大的，抽象的，无法被我们用五官感知到的概念才逐渐在头脑中清晰起来，大到社会主义、改革开放、市场经济、一国两制，小到集体评优、社区精神、节日促销、春节档期，这些概念一直无形地弥漫在我们身边，影响甚至支配着我们的日常生活，如果我们不阅读，对这些仿佛背景音乐似的抽象概念就会认识不足，甚至完全意识不到其存在，自然也就无法将自己置于种种因果背景之中，在这种情况下，人再想做出明智的选择，就很难了。”</p>
+<p>当教授说到这的时候，山顶的村庄已经在远方渐渐浮现，人们已经在村口朝两人使劲招手。</p>
+<p>教授一边冲对方挥手，一边对身边的小伙子说：“在中国革命的早期，宣传人员发现一个现象，那就是由于当时没有普及教育，农民中的文盲率非常高，十个人里九个不能读报，而文盲的一个典型特点就在于只会着眼于眼前利益，按照直接经验办事，但实际情况往往是很复杂的，局部最优解未必是全局最优解，长远目标与短期利益在方向上可能并不一致，甚至完全相反，如果在山林中没有远方的参照，而仅仅是一味地选择好走的路，其结果只能是在幽暗中久久徘徊。”</p>
+<p>小伙子也招起手来：“教授，我想我明白了，让人置于抽象的因果背景之中，并给予大尺度根本性的指向，这就是读书的意义。”</p>
+<p>当师生两人把背包卸在村口，和村支书紧紧握手时，村里的一个小姑娘走过来问：“你们离开时，能找到走出大山的方向吗？”</p>
+<p>“我们能找到啊。” 小伙子蹲下，从包里拿出一本书递到小姑娘手里，笑：“只要好好读书，将来你也一定能找到。”</p>
+<p>转载自 <a href="https://www.mqfs.com/290.html">https://www.mqfs.com/290.html</a></p>
+
+                </div>
+
+            </article>
+
+
+            
+                
+	<div class="mod-post__foot">
+	 文章标签: 
+     
+     </br>
+	</div>
+
+                    
+
+                        <div class="mod-post__poster">
+                        </div>
+
+                        </div>
+
+                        
+                            
+<br>
+
+<div style="margin-bottom: 10px;">
+    上一篇 : 已经是第一篇文章了~
+</div>
+
+
+
+<div style="margin-bottom: 40px;">
+    下一篇 : <a href="/post/53/">生命的意义是什么呢？【转载】</a>
+</div>
+
+
+</div>	
+
+                                
+
+                                    
+                                        <!-- Reading Progress Component -->
+<div class="reading-progress-container">
+  <span class="reading-label">阅读进度</span>
+  <span class="reading-value">0%</span>
+  <svg class="progress-ring" viewBox="0 0 24 24">
+    <!-- Background Circle -->
+    <circle class="progress-ring__circle-bg" stroke-width="3" fill="transparent" r="10" cx="12" cy="12" />
+    <!-- Progress Circle -->
+    <circle class="progress-ring__circle" stroke-width="3" fill="transparent" r="10" cx="12" cy="12" />
+  </svg>
+</div>
+                                            <footer id="footer" class="footer">
+    <nav>
+        
+            
+                    <a class="menu-item" href="/">
+                        首页
+                    </a>
+                    
+             · 
+                    <a class="menu-item" href="/post">
+                        文章
+                    </a>
+                    
+             · 
+                    <a class="menu-item" href="/memos">
+                        动态
+                    </a>
+                    
+             · 
+                    <a class="menu-item" href="/archives">
+                        归档
+                    </a>
+                    
+             · 
+                    <a class="menu-item" href="/tags">
+                        标签
+                    </a>
+                    
+             · 
+                    <a class="menu-item" href="/links">
+                        友链
+                    </a>
+                    
+             · 
+                    <a class="menu-item" href="/post/about">
+                        关于
+                    </a>
+                    
+    </nav>
+
+    <div class="Copyright">Copyright &copy; 2026 <a href="https://blog.seaning.com">
+                Mr.Seaning
+            </a></div>
+
+    <div class="index_footer">
+        Powered by Seaning ·
+            <a class="rss" href="/feed.xml" target="_blank" rel="noopener noreferrer">
+                <i class="ri-rss-line"></i> RSS
+            </a>
+    </div>
+</footer>
+
+
+<script>/**
+ * ViewImage gzip compressed to just 2K, small and superb native Native JavaScript lightbox plugin
+ *
+ * @name ViewImage.js
+ * @version 2.0.2
+ * @author Tokinx
+ * @license MIT License - http://www.opensource.org/licenses/mit-license.php
+ *
+ * For usage and examples, visit:
+ * https://tokinx.github.io/ViewImage/
+ *
+ * Copyright (c) 2017, biji.io
+ */
+(() => {
+    window.ViewImage = new function () {
+        this.target = '[view-image] img';
+        this.listener = (e) => {
+            if ( e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ) return;
+            const _class = String(this.target.split(',').map(_ => `${_.trim()}:not([no-view])`));
+            const el = e.target.closest(_class);
+            if (!el) return;
+            const contain = el.closest('[view-image]') || document.body;
+            const images = [...contain.querySelectorAll(_class)].map(_ => _.href || _.src);
+            this.display(images, el.href || el.src);
+            e.stopPropagation();
+            e.preventDefault();
+        };
+        this.init = (val) => {
+            if (val) this.target = val;
+            ['removeEventListener', 'addEventListener'].forEach(method => {
+                document[method]('click', this.listener, false);
+            });
+        }
+        this.display = (images, src) => {
+            let index = images.indexOf(src);
+            const $el = new DOMParser().parseFromString(`
+                <div class="view-image">
+                    <style>.view-image{position:fixed;inset:0;z-index:500;padding:1rem;display:flex;flex-direction:column;animation:view-image-in 300ms;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}.view-image__out{animation:view-image-out 300ms}@keyframes view-image-in{0%{opacity:0}}@keyframes view-image-out{100%{opacity:0}}.view-image-btn{width:32px;height:32px;display:flex;justify-content:center;align-items:center;cursor:pointer;border-radius:3px;background-color:rgba(255,255,255,0.2)}.view-image-btn:hover{background-color:rgba(255,255,255,0.5)}.view-image-close__full{position:absolute;inset:0;background-color:rgba(48,55,66,0.3);z-index:unset;cursor:zoom-out;margin:0}.view-image-container{height:0;flex:1;display:flex;align-items:center;justify-content:center;}.view-image-lead{display:contents}.view-image-lead img{position:relative;z-index:1;max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}.view-image-lead__in img{animation:view-image-lead-in 300ms}.view-image-lead__out img{animation:view-image-lead-out 300ms forwards}@keyframes view-image-lead-in{0%{opacity:0;transform:translateY(-20px)}}@keyframes view-image-lead-out{100%{opacity:0;transform:translateY(20px)}}[class*=__out] ~ .view-image-loading{display:block}.view-image-loading{position:absolute;inset:50%;width:8rem;height:2rem;color:#aab2bd;overflow:hidden;text-align:center;margin:-1rem -4rem;z-index:1;display:none}.view-image-loading::after{content:"";position:absolute;inset:50% 0;width:100%;height:3px;background:rgba(255,255,255,0.5);transform:translateX(-100%) translateY(-50%);animation:view-image-loading 800ms -100ms ease-in-out infinite}@keyframes view-image-loading{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}.view-image-tools{position:relative;display:flex;justify-content:space-between;align-content:center;color:#fff;max-width:600px;position: absolute; bottom: 5%; left: 1rem; right: 1rem; backdrop-filter: blur(10px);margin:0 auto;padding:10px;border-radius:5px;background:rgba(0,0,0,0.1);margin-bottom:constant(safe-area-inset-bottom);margin-bottom:env(safe-area-inset-bottom);z-index:1}.view-image-tools__count{width:60px;display:flex;align-items:center;justify-content:center}.view-image-tools__flip{display:flex;gap:10px}.view-image-tools [class*=-close]{margin:0 10px}</style>
+                    <div class="view-image-container">
+                        <div class="view-image-lead"></div>
+                        <div class="view-image-loading"></div>
+                        <div class="view-image-close view-image-close__full"></div>
+                    </div>
+                    <div class="view-image-tools">
+                        <div class="view-image-tools__count">
+                            <span><b class="view-image-index">${index + 1}</b>/${images.length}</span>
+                        </div>
+                        <div class="view-image-tools__flip">
+                            <div class="view-image-btn view-image-tools__flip-prev">
+                                <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="white" fill-opacity="0.01"/><path d="M31 36L19 24L31 12" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="view-image-btn view-image-tools__flip-next">
+                                <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="white" fill-opacity="0.01"/><path d="M19 12L31 24L19 36" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                        </div>
+                        <div class="view-image-btn view-image-close">
+                            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="white" fill-opacity="0.01"/><path d="M8 8L40 40" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40L40 8" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                    </div>
+                </div>
+            `, 'text/html').body.firstChild,
+                keyFn = function (e) {
+                    const keyMap = { Escape: 'close', ArrowLeft: 'tools__flip-prev', ArrowRight: 'tools__flip-next' };
+                    if (keyMap[e.key]) $el.querySelector(`.view-image-${keyMap[e.key]}`).click();
+                },
+                loadImage = (src) => {
+                    const img = new Image(), $lead = $el.querySelector('.view-image-lead');
+                    $lead.className = "view-image-lead view-image-lead__out";
+                    setTimeout(() => {
+                        $lead.innerHTML = "";
+                        img.onload = function () {
+                            setTimeout(() => {
+                                $lead.innerHTML = `<img src="${img.src}" alt="ViewImage" no-view/>`;
+                                $lead.className = "view-image-lead view-image-lead__in";
+                            }, 100);
+                        };
+                        img.src = src;
+                    }, 300);
+                };
+            document.body.appendChild($el);
+            loadImage(src);
+
+            window.addEventListener("keydown", keyFn);
+            $el.onclick = (e) => {
+                if (e.target.closest('.view-image-close')) {
+                    window.removeEventListener("keydown", keyFn);
+                    $el.onclick = null;
+                    $el.classList.add('view-image__out');
+                    setTimeout(() => $el.remove(), 290);
+                } else if (e.target.closest('.view-image-tools__flip')) {
+                    if (e.target.closest('.view-image-tools__flip-prev')) {
+                        index = index === 0 ? images.length - 1 : index - 1;
+                    } else {
+                        index = index === images.length - 1 ? 0 : index + 1;
+                    }
+                    loadImage(images[index]);
+                    $el.querySelector('.view-image-index').innerHTML = index + 1;
+                }
+            };
+        }
+    }
+})();</script>
+
+
+
+    </body>
+
+    </html>
