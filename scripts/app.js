@@ -209,6 +209,30 @@
         }
     });
 
+    /* 浮动目录：初始与正文标题对齐，滚动跟随、到顶后固定（仅宽屏浮动模式） */
+    var tocPanel = document.querySelector('.article-toc');
+    var tocAnchor = document.querySelector('.article-title') || document.querySelector('.article-content');
+    var tocWide = window.matchMedia('(min-width: 1612px)');
+    if (tocPanel && tocAnchor) {
+        function syncTocTop() {
+            if (!tocWide.matches) {
+                tocPanel.style.top = '';
+                tocPanel.style.maxHeight = '';
+                return;
+            }
+            /* 标题在文档中的绝对位置 - 当前滚动量 = 跟随正文的视口位置；到顶后钳到 1rem */
+            var anchorDocTop = tocAnchor.getBoundingClientRect().top + window.pageYOffset;
+            var top = Math.max(16, anchorDocTop - window.pageYOffset);
+            tocPanel.style.top = top + 'px';
+            tocPanel.style.maxHeight = 'calc(100vh - ' + (top + 16) + 'px)';
+        }
+        window.addEventListener('scroll', syncTocTop, { passive: true });
+        window.addEventListener('resize', syncTocTop);
+        if (tocWide.addEventListener) tocWide.addEventListener('change', syncTocTop);
+        else if (tocWide.addListener) tocWide.addListener(syncTocTop);
+        syncTocTop();
+    }
+
     /* 文章目录滚动高亮 */
     var tocLinks = document.querySelectorAll('.article-toc-body a[href^="#"]');
     if (tocLinks.length) {

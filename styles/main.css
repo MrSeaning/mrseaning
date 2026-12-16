@@ -402,11 +402,11 @@ button { font-family: inherit; cursor: pointer; }
 .article-meta a { color: var(--color-grey); }
 .article-meta a:hover { color: var(--color-hover); }
 
-/* 宽屏：目录固定在正文右侧（参考 weisay 留白主题） */
+/* 超宽屏（≥1612px）：目录固定在正文右侧，时间线 + 圆点（参考 flowersink 关于页） */
 .article-toc {
     position: fixed;
     left: auto;
-    right: max(1rem, calc((100vw - var(--page-width)) / 2 - 12rem));
+    right: max(1rem, calc((100vw - var(--page-width)) / 2 - 16rem));
     top: 1rem;
     transform: none;
     z-index: 80;
@@ -417,7 +417,6 @@ button { font-family: inherit; cursor: pointer; }
     padding: 0 0.5rem 1rem;
     background: var(--bg-paper);
     border: none;
-    border-left: 1px solid var(--hairline);
     border-radius: 0;
     box-shadow: none;
     scrollbar-width: thin;
@@ -426,21 +425,24 @@ button { font-family: inherit; cursor: pointer; }
 .article-toc::-webkit-scrollbar-thumb { border-radius: 0.65rem; background: var(--smokeline); }
 .article-toc::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
 .article-toc::-webkit-scrollbar-track { border-radius: 0.65rem; background: var(--rgba3); }
-.article-toc summary { display: block; padding: 0 1rem; margin-top: 0.5rem; font-size: 1rem; font-weight: 700; letter-spacing: 0.15rem; color: var(--color-muted); cursor: default; list-style: none; }
+.article-toc summary { display: block; padding: 0 1rem; margin-top: 0.5rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.05rem; color: var(--color-main); cursor: default; list-style: none; }
 .article-toc summary::-webkit-details-marker { display: none; }
-.article-toc-body { padding: 0.5rem 0.25rem; font-size: 0.9rem; line-height: 1.875rem; color: var(--color-grey); }
+.article-toc-body { padding: 0.5rem 0; font-size: 0.9rem; line-height: 1.9rem; color: var(--color-grey); }
+/* 时间线目录：竖线 + 圆点（当前项实心主题色） */
 .article-toc-body ol { list-style: none; margin: 0; padding: 0; border: none; }
-.article-toc-body > ol { margin: 0; padding: 0; border: none; }
-.article-toc-body li { position: relative; margin: 0; padding-left: 0.75rem; line-height: 1.875rem; }
-.article-toc-body ol ul li, .article-toc-body ol ol li { font-size: 0.8125rem; line-height: 1.75rem; padding-left: 1.5rem; }
-.article-toc-body li::before { content: none; }
-.article-toc-body li:has(> a.active)::before { content: ""; position: absolute; left: -0.25rem; top: 0.7rem; width: 5px; height: 5px; border-radius: 50%; background: var(--color-link); }
+.article-toc-body > ol { position: relative; margin: 0; padding: 0; border: none; }
+.article-toc-body > ol::before { content: ""; position: absolute; left: 5px; top: 0.95rem; bottom: 0.95rem; width: 1px; background: var(--hairline); }
+.article-toc-body li { position: relative; margin: 0; padding-left: 1.6rem; line-height: 1.9rem; }
+.article-toc-body ol ul li, .article-toc-body ol ol li { font-size: 0.85rem; line-height: 1.8rem; padding-left: 2.4rem; }
+.article-toc-body li::before { content: ""; position: absolute; left: 0; top: 0.72rem; width: 11px; height: 11px; border-radius: 50%; background: var(--bg-paper); border: 1.5px solid var(--smokeline); z-index: 1; transition: background 0.2s ease, border-color 0.2s ease; }
+.article-toc-body ol ul li::before, .article-toc-body ol ol li::before { width: 8px; height: 8px; top: 0.75rem; left: 0.8rem; }
+.article-toc-body li:has(> a.active)::before { background: var(--color-link); border-color: var(--color-link); }
 .article-toc-body a { display: block; color: var(--color-grey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.2s ease; }
 .article-toc-body a:hover { color: var(--color-main); }
-.article-toc-body a.active { color: var(--color-main); font-weight: 700; }
+.article-toc-body a.active { color: var(--color-link); font-weight: 600; }
 
-/* 窄屏：目录回到正文内，可折叠卡片（参考 weisay 移动版） */
-@media (max-width: 1279px) {
+/* 中等及以下宽度（<1612px）：侧栏放不下 15rem 浮动目录，回到正文内可折叠卡片 */
+@media (max-width: 1611px) {
     .article-toc {
         position: static;
         width: auto;
@@ -457,13 +459,13 @@ button { font-family: inherit; cursor: pointer; }
     .article-toc summary { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 1rem; margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: 0; color: var(--color-main); cursor: pointer; user-select: none; outline: none; }
     .article-toc summary::after { content: ""; position: absolute; right: 1rem; width: 0.45rem; height: 0.45rem; border-right: 1.5px solid var(--color-muted); border-bottom: 1.5px solid var(--color-muted); transform: rotate(45deg); transition: transform 0.3s ease-out; }
     .article-toc[open] summary::after { transform: rotate(-135deg); }
-    .article-toc-body { margin-top: 0.25rem; padding: 0.875rem 0.5rem; border-top: 1px solid var(--hairline); font-size: 0.95rem; line-height: 1.75rem; }
-    .article-toc-body ol, .article-toc-body > ol { list-style: decimal; padding-left: 1.5rem; }
-    .article-toc-body li, .article-toc-body ol ul li, .article-toc-body ol ol li { padding-left: 0; line-height: 1.75rem; }
-    .article-toc-body li::before { content: none; }
+    .article-toc-body { margin-top: 0.25rem; padding: 0.875rem 0.5rem; border-top: 1px solid var(--hairline); font-size: 0.95rem; }
+    .article-toc-body ol, .article-toc-body > ol { list-style: none; padding-left: 0; }
+    .article-toc-body li { padding-left: 1.6rem; line-height: 1.9rem; }
+    .article-toc-body ol ul li, .article-toc-body ol ol li { padding-left: 2.4rem; line-height: 1.8rem; font-size: 0.9rem; }
     .article-toc-body a { white-space: normal; overflow: visible; }
     .article-toc-body a:hover, .article-toc-body a.active { color: var(--color-link); }
-    .article-toc-body a.active { font-weight: 700; }
+    .article-toc-body a.active { font-weight: 600; }
 }
 
 
