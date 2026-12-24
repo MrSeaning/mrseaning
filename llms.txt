@@ -6,12 +6,26 @@
 
 戎马一生
 
-- [测试内容](/post/ce-shi-nei-rong/): public Form1() { InitializeComponent(); } public Form1() { InitializeComponent(); } public Form1() { InitializeComponent(); } public Form1() { InitializeComponent(); } public...
-- [有人说系统安装到 C 盘，软件装 D 盘，对吗？](/post/you-ren-shuo/): 有人说系统安装到 C 盘，软件装 D 盘，对吗？ 不正确，“系统安装到 C 盘，软件装 D 盘”是旧时代的优化策略，具有时代的局限性，不适用于现在。具体而言，机械硬盘是由圆形的盘片组成，角速度相同，故线速度外圈大于内圈，造成了不同区域访问速度不一致的情况。划分小容量 C 盘并将软件放到 D 盘，是为了将最快的部分留给操作系统，次快的部分留给应用程序。目前固态硬盘已经普及，这样的优化&hellip;
+- [Typecho主题--Silicon](https://blog.seaning.com/post/typecho-zhu-ti-silicon/): 一个基于bootstrap的主题,css代码部分参考&mdash;https://silicon.createx.studio/ 暂不对外提供了，自己用的开心就好了，此页面仅作记录 这也是我第二个主题，基本可以正常使用，正在开发中…… 首页缩略图 ![Silic&hellip;
+- [ Typecho主题-Sukka](https://blog.seaning.com/post/-typecho-zhu-ti-sukka/): 主题设计来源于https://skk.moe/ 第一次做主题，typecho用起来还是很舒服的，但是主题开发文档实在是能让人“口吐芬芳”，所以基本放弃了，主题没有后台，没有适配评论，所以不适合小白，~~等整理完之后放出github地址，估计后期有空了会继续写&hellip;
+- [有人说系统安装到 C 盘，软件装 D 盘，对吗？](https://blog.seaning.com/post/you-ren-shuo/): 不正确，“系统安装到 C 盘，软件装 D 盘”是旧时代的优化策略，具有时代的局限性，不适用于现在。具体而言，机械硬盘是由圆形的盘片组成，角速度相同，故线速度外圈大于内圈，造成了不同区域访问速度不一致的情况。划分小容量 C 盘并将软件放到 D 盘，是为了将最快的部分留给操作系统，次快的部分留给应用程序。目前固态硬盘已经普及，这样的优化策略已经失效，不是正确的使用习惯，不应该提倡，更不应该作为“考试题&hellip;
+- [SpringBoot整合shiro权限管理框架](https://blog.seaning.com/post/integrate-shiro-into-springboot/): 本篇要点 shiro简介及核心组件或功能介绍 SpringBoot与shiro快速整合 分析身份认证和授权的流程 介绍shiro的拦截器机制 介绍shiro的权限注解 一、shiro是什么？用来干什么？ Apache Shiro 是 Java 的一个安全框架。Shiro 可以帮助我们完成：认证、授权、加密、会话管理、与 Web 集成、缓存等。 shiro的基本功&hellip;
+- [简单的权限验证-备忘](https://blog.seaning.com/post/56JYwh/): [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, Inherited = true, AllowMultiple = true)] public class ManageAuthorizeAttribute : ActionFilterAttribute, IAuthorizationFi...
+- [支付宝沙箱支付Demo](https://blog.seaning.com/post/umyagu/): 支付宝沙箱支付的Demo，不能用于项目，入门的一个小选择吧 ** 先引入支付宝的SDK ** //应用私钥 string privateKey = &quot;&quot;; //1 //支付宝公钥 string alipayPublicKey = &quot;&quot;; //2 AlipayConfi...
+- [EF Core7 迁移时的证书问题](https://blog.seaning.com/post/ef-core7-migration-certificate-issues/): EF Core迁移 (provider: SSL Provider, error: 0 – 证书链是由不受信任的颁发机构颁发的。) 使用Sql2022，EFCore 7的时候，如果遇到这个错误，只需要在链接字符串中添加 Encrypt=False;TrustServerCertificate=True 即可解决 原因大概如下 MicroSoft.Data.Sql&hellip;
+- [软件设计原则](https://blog.seaning.com/post/software-design-principles/): 软件设计原则是一组用于设计高质量、可维护、可扩展和可重用软件的指导性原则。以下是一些常见的软件设计原则： 单一职责原则（SRP）：一个类应该只有一个职责。 开放-关闭原则（OCP）：软件实体（类、模块、函数等）应该对扩展开放，对修改关闭。 里氏替换原则（LSP）：子类型必须能够替换它们的父类型。 接口隔离原则（ISP）：客户端不应该被强制依赖于它们不使用的&hellip;
+- [顽固文件垃圾桶](https://blog.seaning.com/post/delete--file-trash/): @echo off if not &quot;%~n1&quot;==&quot;&quot; if not exist &quot;%~f1&quot; goto CHK if not &quot;%~n1&quot;==&quot;&quot; if exist &quot;%~f1&quot; goto CHK color 7c cls @echo @echo 顽固文件垃圾桶 @echo @echo 可删...
+- [「转载」小米 红米【AC2100】一键刷BREED  无需Telnet](https://blog.seaning.com/post/zhuan-zai-xiao-mi-hong-miac-2100-yi-jian-shua-breed-wu-xu-telnet/): 本文转载，原文链接：https://www.right.com.cn/forum/forum.php?mod=viewthread&amp;tid=4066963&amp;extra=page%3D1%26filter%3Dtypeid%26typeid%3D43 !!! 首先需要确保路由器有网络，有网络才能自动下载BR&hellip;
+- [新的开始](https://blog.seaning.com/post/new-beginning/): 如果您看到这篇文章,表示您的 blog 已经安装成功. 放弃之前所有的内容，使用hexo重新开始，回归写作的本质，拒绝折腾 折腾果然爽 嘴上说着不要折腾，其实身体却很诚实，希望能坚持下去吧
+- [Unicode 和 UTF-8 有何区别](https://blog.seaning.com/post/unicode-he-utf-8-you-he-qu-bie/): 本文转自：https://lxh2006.tk/article/unicode-he-utf-8-you-he-qu-bie.html 很久很久以前，有一群人，他们决定用8个可以开合的晶体管来组合成不同的状态，以表示世界上的万物。他们看到8个开关状态是好的，于是他们把这称为”字节“。再后来，他们又做了一些可以处理这些字节的机器，机器开动了，可以用字节来组合出很多状态，状态开始变来变去。他们看&hellip;
+- [使用Github的Action自动部署Hexo](https://blog.seaning.com/post/shi-yong-github-de-action-zi-dong-bu-shu-hexo/): 前言 具体的教程百度一下有很多，个人主要使用action同时发布到github的pages 跟 阿里云的ftp上，因此将网络搜到的整合了一下,仅做备忘 目前效率还有点低，需要编译两遍，凑合能用，有空再去修改 yml文件代码 name: Deploy Hexo on: push: branches: - main # main 分支有 ...
 
 ## 生活
 
 生活随笔
 
-- [读书的最大意义是什么？](/post/what-is-the-greatest-meaning-of-reading/): “教授，您说读书真的有意义吗？” 小伙子背着个巨大的登山包，在山路上满头大汗地走着，紧跟着他又抱怨道：“这山里的人，之前世世代代也没读书，不一样过日子？我觉得送书给他们，纯粹是咱们这些志愿者自我感动&hellip;&hellip;” 教授听到了小伙子在身后的嘀咕，没说话，他戴着遮阳帽，肩上也背着一个大包，眼下这段山路陡峭，车开不上来，只能靠人力把书籍送到山顶的村子里，两人又走了几十米，教授开口了：“年轻人，读书&hellip;
-- [生命的意义是什么呢？【转载】](/post/53.html/): 《人民日报》有这样的金句：“我们来这个世界只有一次，百年之后， 没你也没我。我们拼搏一生 ，带不走一砖一瓦，我们执着一生，带不走一丝爱恨情仇！人生苦短，所以吃你想吃的饭，见你想见的人，看你喜欢的风景，做你喜欢的事。人生本来就是次减法，来日并不方长。时间扑面而来，我们终将释怀，健康的活着，平静的过着，开心的笑着，适当的忙着，就很好。” 人这一生极其短暂，不过短短几十年，有人功成名就，有人平凡无奇，&hellip;
+- [读书的最大意义是什么？](https://blog.seaning.com/post/what-is-the-greatest-meaning-of-reading/): “教授，您说读书真的有意义吗？” 小伙子背着个巨大的登山包，在山路上满头大汗地走着，紧跟着他又抱怨道：“这山里的人，之前世世代代也没读书，不一样过日子？我觉得送书给他们，纯粹是咱们这些志愿者自我感动&hellip;&hellip;” 教授听到了小伙子在身后的嘀咕，没说话，他戴着遮阳帽，肩上也背着一个大包，眼下这段山路陡峭，车开不上来，只能靠人力把书籍送到山顶的村子里，两人又走了几十米，教授开口了：“年轻人，读书&hellip;
+- [生命的意义是什么呢？【转载】](https://blog.seaning.com/post/life-meaning/): 《人民日报》有这样的金句：“我们来这个世界只有一次，百年之后， 没你也没我。我们拼搏一生 ，带不走一砖一瓦，我们执着一生，带不走一丝爱恨情仇！人生苦短，所以吃你想吃的饭，见你想见的人，看你喜欢的风景，做你喜欢的事。人生本来就是次减法，来日并不方长。时间扑面而来，我们终将释怀，健康的活着，平静的过着，开心的笑着，适当的忙着，就很好。” 人这一生极其短暂，不过短短几十年，有人功成名就，有人平凡无奇，&hellip;
+- [常用工具分享](https://blog.seaning.com/post/chang-yong-gong-ju-fen-xiang/): 以下软件是我个人常用的，有些也有替换，如听音乐还有listen1、Utools等 软件名 描述 官网 Lx Music 免费听音乐，下载音乐 https://lxmusic.toside.cn OBS Studio 录制视频 [https://obsproject.com&hellip;
+- [4月杂谈](https://blog.seaning.com/post/4-yue-za-tan/): 随心所写，杂乱无章 无聊 四月马上就要过去了，回想一下，感觉自己除了基本工作之外好像并没有做什么有意义的事情，业绩也没有什么增长，被领导约谈了一下，重新思考了自己的职业规划，但好像并没有什么卵用，人总是不自知，哎！ 故事 故事一：为什么现在年轻人的猝死率这么高？ ​ 我二十几岁因为腰间盘突出进医院的时候，当时那个骨科医生跟我说了一段话，我印象特别深刻，他&hellip;
+- [搞教育，就像包饺子](https://blog.seaning.com/post/gao-jiao-yujiu-xiang-bao-jiao-zi/): 家长们把自己的饺子包好，有的皮薄，有的皮厚，有的干爽，有的黏糊。这些饺子都要拿到名叫学校的这口锅里一起去煮。 这时候就尴尬了，有的饺子一下锅就烂，有的饺子煮半天不熟，有的饺子不仅自己烂，还要粘住别的饺子。 老师这会儿可就尴尬了，完好无损的不让任何一个饺子烂基本是不可能的，所以只能保持大多数饺子不烂，保证烂了的饺子凑合能吃。 烂了的饺子，用漏勺隔着不让分散；粘在一起的饺子，就强行用筷子分开，于是搞得&hellip;

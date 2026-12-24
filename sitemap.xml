@@ -1,89 +1,188 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>/</loc>
-    <lastmod>2026-12-15T16:40:09+08:00</lastmod>
+    <loc>https://blog.seaning.com/</loc>
+    <lastmod>2026-12-24T20:53:40+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>/post/ce-shi-nei-rong/</loc>
-    <lastmod>2026-12-15T16:40:09+08:00</lastmod>
+    <loc>https://blog.seaning.com/post/typecho-zhu-ti-silicon/</loc>
+    <lastmod>2026-12-24T20:43:51+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://s4.ax1x.com/2022/03/01/bQhsW4.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/-typecho-zhu-ti-sukka/</loc>
+    <lastmod>2026-12-24T20:53:29+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://s4.ax1x.com/2022/03/01/bQywX8.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/you-ren-shuo/</loc>
+    <lastmod>2026-12-24T16:53:50+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>/post/you-ren-shuo/</loc>
-    <lastmod>2026-12-15T16:27:15+08:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>/post/what-is-the-greatest-meaning-of-reading/</loc>
+    <loc>https://blog.seaning.com/post/what-is-the-greatest-meaning-of-reading/</loc>
     <lastmod>2026-12-14T18:46:27+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>/post-images/what-is-the-greatest-meaning-of-reading.png</image:loc>
+      <image:loc>https://blog.seaning.com/post-images/what-is-the-greatest-meaning-of-reading.png</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>/post/53.html/</loc>
-    <lastmod>2026-12-15T16:33:02+08:00</lastmod>
+    <loc>https://blog.seaning.com/post/life-meaning/</loc>
+    <lastmod>2026-07-19T00:44:43+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>/post/</loc>
-    <lastmod>2026-12-15T16:40:09+08:00</lastmod>
+    <loc>https://blog.seaning.com/post/chang-yong-gong-ju-fen-xiang/</loc>
+    <lastmod>2023-11-22T10:52:54+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/integrate-shiro-into-springboot/</loc>
+    <lastmod>2023-07-12T17:56:07+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/56JYwh/</loc>
+    <lastmod>2023-05-12T19:35:17+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/umyagu/</loc>
+    <lastmod>2023-05-12T19:33:10+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/ef-core7-migration-certificate-issues/</loc>
+    <lastmod>2023-04-19T15:45:46+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/software-design-principles/</loc>
+    <lastmod>2023-04-13T21:05:41+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/delete--file-trash/</loc>
+    <lastmod>2022-12-03T21:42:43+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/zhuan-zai-xiao-mi-hong-miac-2100-yi-jian-shua-breed-wu-xu-telnet/</loc>
+    <lastmod>2026-12-24T16:44:52+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/new-beginning/</loc>
+    <lastmod>2026-12-24T14:29:03+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://s4.ax1x.com/2022/03/01/bQya1P.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/unicode-he-utf-8-you-he-qu-bie/</loc>
+    <lastmod>2021-04-29T10:25:53+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/4-yue-za-tan/</loc>
+    <lastmod>2021-04-25T17:21:47+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/shi-yong-github-de-action-zi-dong-bu-shu-hexo/</loc>
+    <lastmod>2021-04-20T20:48:01+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/gao-jiao-yujiu-xiang-bao-jiao-zi/</loc>
+    <lastmod>2026-12-24T20:53:40+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/post/</loc>
+    <lastmod>2026-12-24T20:53:40+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>/memos/</loc>
-    <lastmod>2026-07-19</lastmod>
+    <loc>https://blog.seaning.com/memos/</loc>
+    <lastmod>2024-09-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>/tags/</loc>
-    <lastmod>2026-12-15T16:40:09+08:00</lastmod>
+    <loc>https://blog.seaning.com/tags/</loc>
+    <lastmod>2026-12-24T20:53:40+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>/archives/</loc>
-    <lastmod>2026-12-15T16:40:09+08:00</lastmod>
+    <loc>https://blog.seaning.com/archives/</loc>
+    <lastmod>2026-12-24T20:53:40+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>/tag/du-shu-yi-yi/</loc>
-    <lastmod>2026-12-15T16:40:09+08:00</lastmod>
+    <loc>https://blog.seaning.com/about/</loc>
+    <lastmod>2026-12-24T20:53:40+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blog.seaning.com/tag/du-shu-yi-yi/</loc>
+    <lastmod>2026-12-24T20:53:40+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>/categories/</loc>
-    <lastmod>2026-12-15T16:40:09+08:00</lastmod>
+    <loc>https://blog.seaning.com/categories/</loc>
+    <lastmod>2026-12-24T20:53:40+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>/category/code/</loc>
-    <lastmod>2026-12-15T16:40:09+08:00</lastmod>
+    <loc>https://blog.seaning.com/category/code/</loc>
+    <lastmod>2026-12-24T20:53:40+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>/category/life/</loc>
-    <lastmod>2026-12-15T16:40:09+08:00</lastmod>
+    <loc>https://blog.seaning.com/category/life/</loc>
+    <lastmod>2026-12-24T20:53:40+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>/links/</loc>
-    <lastmod>2026-12-15T16:40:09+08:00</lastmod>
+    <loc>https://blog.seaning.com/links/</loc>
+    <lastmod>2026-12-24T20:53:40+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>

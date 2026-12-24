@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-cn" class="font-wenkai">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="renderer" content="webkit">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta name="theme-color" content="#ff6b6b">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" title="Mr.Seaning" href="/feed.xml">
+
+<link rel="preconnect" href="https://npm.elemecdn.com" crossorigin>
+<link rel="stylesheet" href="https://npm.elemecdn.com/lxgw-wenkai-screen-webfont/style.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://npm.elemecdn.com/lxgw-wenkai-screen-webfont/style.css"></noscript>
+
+<link rel="stylesheet" href="/styles/main.css">
+<style>:root{--accent: #ff6b6b; --content-width: 980px;}</style>
+
+<script>(function(){try{var t=localStorage.getItem("chunbai-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+
+
+
+
+<meta name="generator" content="Mr.Seaning">
+<title>软件设计原则 | Mr.Seaning</title>
+<meta name="description" content="软件设计原则是一组用于设计高质量、可维护、可扩展和可重用软件的指导性原则。以下是一些常见的软件设计原则： 单一职责原则（SRP）：一个类应该只有一个职责。 开放-关闭原则（OCP）：软件实体（类、模块、函数等）应该对扩展开放，对修改关闭。 里氏替换原则（LSP）：子类型必须能够替换它们的父类型。 接口隔离原则（ISP）：客户端不应该被强制依赖于它们不使用的&amp;hellip;">
+<link rel="canonical" href="https://blog.seaning.com/post/software-design-principles/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"软件设计原则","url":"https://blog.seaning.com/post/software-design-principles/","description":"软件设计原则是一组用于设计高质量、可维护、可扩展和可重用软件的指导性原则。以下是一些常见的软件设计原则： 单一职责原则（SRP）：一个类应该只有一个职责。 开放-关闭原则（OCP）：软件实体（类、模块、函数等）应该对扩展开放，对修改关闭。 里氏替换原则（LSP）：子类型必须能够替换它们的父类型。 接口隔离原则（ISP）：客户端不应该被强制依赖于它们不使用的\u0026hellip;","datePublished":"2023-04-13T21:05:41+08:00","dateModified":"2023-04-13T21:05:41+08:00","author":{"@type":"Person","name":"Mr.Seaning","url":"https://blog.seaning.com/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://blog.seaning.com/images/avatar.png"},"name":"Mr.Seaning"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://blog.seaning.com","name":"Mr.Seaning","position":1},{"@type":"ListItem","item":"https://blog.seaning.com/post/software-design-principles/","name":"软件设计原则","position":2}]}</script>
+</head>
+<body class="page-post">
+<canvas class="particle-canvas" id="particle-canvas" aria-hidden="true"></canvas>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a class="site-logo" href="/" aria-label="Mr.Seaning · 首页">
+            <span>Mr.Seaning</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+            
+                
+                <a class="nav-link" href="/">首页</a>
+                
+            
+                
+                <a class="nav-link" href="/memos">动态</a>
+                
+            
+                
+                <a class="nav-link" href="/archives">归档</a>
+                
+            
+                
+                <a class="nav-link" href="/tags">标签</a>
+                
+            
+                
+                <a class="nav-link" href="/links">友链</a>
+                
+            
+                
+                <a class="nav-link" href="/about">关于</a>
+                
+            
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn" id="search-open" type="button" aria-label="搜索文章" title="搜索 ( / )">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            </button>
+            
+            <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗模式" title="切换明暗模式">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+            
+            <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="打开菜单" aria-controls="site-nav" aria-expanded="false">
+                <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+
+<main class="site-main container" id="main">
+
+<article class="post-detail" itemscope itemtype="https://schema.org/Article">
+    <header class="post-header">
+        
+        <h1 class="post-title" itemprop="headline">软件设计原则</h1>
+        <ul class="post-meta">
+            <li><time datetime="2023-04-13T21:05:41+08:00" itemprop="datePublished">2023-04-13</time></li>
+            <li>🕙 4 分钟</li>
+            <li>2873 字</li>
+            
+                
+                <li><a href="/category/code/">代码</a></li>
+                
+            
+        </ul>
+    </header>
+
+    <div class="article-notice" id="article-notice" data-date="2023-04-13T21:05:41+08:00" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span>本文发布于 <strong>2023-04-13</strong>，距今已 <strong class="notice-days">180</strong> 天，部分内容可能已过时，请以最新信息为准。</span>
+    </div>
+
+    <div class="post-content" itemprop="articleBody">
+        <p>软件设计原则是一组用于设计高质量、可维护、可扩展和可重用软件的指导性原则。以下是一些常见的软件设计原则：</p>
+<blockquote>
+<ol>
+<li>单一职责原则（SRP）：一个类应该只有一个职责。</li>
+<li>开放-关闭原则（OCP）：软件实体（类、模块、函数等）应该对扩展开放，对修改关闭。</li>
+<li>里氏替换原则（LSP）：子类型必须能够替换它们的父类型。</li>
+<li>接口隔离原则（ISP）：客户端不应该被强制依赖于它们不使用的接口。</li>
+<li>依赖倒置原则（DIP）：高层模块不应该依赖于低层模块，而应该依赖于抽象。</li>
+<li>迪米特法则（LoD）：一个对象应该对其他对象有最少的了解。</li>
+<li>合成复用原则（CRP）：优先使用对象组合而不是继承来达到复用。</li>
+</ol>
+</blockquote>
+<p>这些原则是软件设计中的基础，它们帮助开发人员设计出高质量、可维护和可扩展的软件系统。</p>
+<h2 id="单一职责原则">单一职责原则</h2>
+<p>单一职责(Single Responsibility Principle)（SRP）指的是一个类或模块应该只有一个职责。这意味着一个类或模块应该只负责一个功能或任务，这样可以避免代码的复杂性和耦合性。例如，我们可以定义一个名为“UserService”的类来处理用户的注册、登录和个人资料管理等功能。这个类只有一个职责，即管理用户相关的功能。</p>
+<h2 id="开闭原则">开闭原则</h2>
+<p>开放-关闭原则(Open-Closed Principle)（OCP）指的是软件实体应该对扩展开放，对修改关闭。这意味着当我们需要修改一个模块或类时，应该通过扩展它来实现，而不是直接修改它。这样可以避免对现有代码的破坏，提高代码的可重用性和可扩展性。例如，我们可以定义一个名为“PaymentService”的类来处理支付功能。当我们需要添加新的支付方式时，可以通过扩展该类来实现，而不是直接修改原有代码。</p>
+<h2 id="里氏替换原则">里氏替换原则</h2>
+<p>里氏替换原则(Liskov Substitution Principle)（LSP）指的是子类型必须能够替换它们的父类型。这意味着当我们使用一个父类的对象时，可以用它的任何子类对象来替换它，而不会影响程序的正确性。例如，我们可以定义一个名为“Animal”的抽象类，它有一个“MakeSound”方法。当我们定义一个“Dog”类时，可以继承“Animal”类，并实现“MakeSound”方法。然后，我们可以使用“Animal”类的对象来调用“Dog”类的“MakeSound”方法，而不会影响程序的正确性。</p>
+<h2 id="接口隔离原则">接口隔离原则</h2>
+<p>接口隔离原则(Interface Segregation Principle)（ISP）指的是客户端不应该被强制依赖于它们不使用的接口。这意味着当一个接口包含了多个方法时，客户端只需要使用其中的一部分方法时，应该将这些方法拆分成多个小的接口。这样可以减少客户端的依赖，提高代码的灵活性和可重用性。例如，我们可以定义一个名为“ILogger”的接口，它有多个方法，如“LogInfo”、“LogError”、“LogWarning”等。当我们需要使用“LogInfo”方法时，可以定义一个新的接口，例如“IInfoLogger”，它只包含“LogInfo”方法。这样，客户端只需要依赖于“IInfoLogger”接口，而不需要依赖于整个“ILogger”接口。</p>
+<h2 id="依赖倒置原则">依赖倒置原则</h2>
+<p>依赖倒置原则(Dependency Inversion Principle)（DIP）指的是高层模块不应该依赖于低层模块，而应该依赖于抽象。这意味着模块之间的依赖关系应该通过接口或抽象类来实现，而不是直接依赖于具体的实现类。这样可以减少模块之间的耦合性，提高代码的可扩展性和可维护性。例如，我们可以定义一个名为“DataAccess”的抽象类，它有一个“GetData”方法。当我们定义一个“SqlServerDataAccess”类时，可以继承“DataAccess”类，并实现“GetData”方法。然后，我们可以在高层模块中依赖于“DataAccess”抽象类，而不需要直接依赖于“SqlServerDataAccess”类。</p>
+<h2 id="迪米特法则">迪米特法则</h2>
+<p>迪米特法则（LoD）指的是一个对象应该对其他对象有最少的了解。这意味着一个对象应该只与其直接的朋友（即与其通信的对象）交互，而不应该与其他对象交互。这样可以减少对象之间的耦合性，提高代码的可维护性和可扩展性。例如，我们可以定义一个名为“Order”的类，它有一个“Customer”属性。当我们需要获取客户的姓名时，可以在“Order”类中调用“Customer”类的“GetName”方法，而不需要直接访问“Customer”类的属性。</p>
+<h2 id="合成复用原则">合成复用原则</h2>
+<p>合成复用原则（CRP）指的是优先使用对象组合而不是继承来达到复用。这意味着当我们需要复用代码时，应该通过组合现有的对象来实现，而不是通过继承现有的类来实现。这样可以减少代码的耦合性，提高代码的可重用性和可维护性。例如，我们可以定义一个名为“EmailSender”的类，它有一个“SmtpClient”属性。当我们需要发送邮件时，可以通过“SmtpClient”对象来发送邮件，而不需要在“EmailSender”类中实现邮件发送的具体逻辑</p>
+<h2 id="高内聚低耦合">高内聚低耦合</h2>
+<p>高内聚和低耦合是两个面向对象编程中重要的概念，它们是编写可维护、可扩展和可重用的代码的关键。</p>
+<h3 id="高内聚high-cohesion">高内聚（High Cohesion）</h3>
+<p>高内聚指的是在一个类、模块或组件中，其包含的各个方法和属性都是高度相关的，并且彼此之间协同工作以实现某个特定的功能。简而言之，高内聚表示一个类或模块的各个元素之间紧密相关，都为实现同一功能而存在。<br />
+一个高内聚的模块或类应该具有以下特点：<br />
+其各个元素都围绕着一个明确的目标或任务而存在；<br />
+其各个元素之间的耦合度较低，相互独立，可以单独修改或测试；<br />
+其各个元素之间的交互较少，因此具有更好的可维护性和可重用性；<br />
+其各个元素之间的接口简单明了，易于理解和使用。<br />
+高内聚是面向对象编程的基本原则之一，它可以帮助我们编写易于维护、易于理解和可重用的代码。</p>
+<h3 id="低耦合low-coupling">低耦合（Low Coupling）</h3>
+<p>低耦合指的是在一个类、模块或组件中，其各个元素之间的依赖关系较弱，彼此之间的影响较小。简而言之，低耦合表示一个类或模块的各个元素之间相对独立，修改其中一个元素不会对其他元素造成太大的影响。<br />
+一个低耦合的模块或类应该具有以下特点：</p>
+<ul>
+<li>其各个元素之间的依赖关系较弱，彼此之间的影响较小；</li>
+<li>其各个元素之间的接口简单明了，易于理解和使用；</li>
+<li>其各个元素之间的依赖关系可以通过接口或抽象类来定义，从而降低耦合度；</li>
+<li>其各个元素之间的依赖关系可以通过依赖注入等技术来解耦。</li>
+<li>低耦合是面向对象编程的另一个基本原则，它可以帮助我们编写易于维护、易于扩展和可重用的代码。</li>
+</ul>
+<p>总之，高内聚和低耦合是两个相互依存、互相支持的概念。只有同时遵循这两个原则，才能编写出高质量的、易于维护的面向对象代码。</p>
+
+    </div>
+
+    <footer class="post-foot">
+        <span class="post-updated">本文写于 2023-04-13</span>
+        
+    </footer>
+</article>
+
+<nav class="post-nav" aria-label="上下篇导航">
+    
+    <a class="post-nav-item prev" href="/post/ef-core7-migration-certificate-issues/" rel="prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">EF Core7 迁移时的证书问题</span>
+    </a>
+    
+    
+    <a class="post-nav-item next" href="/post/delete--file-trash/" rel="next">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">顽固文件垃圾桶</span>
+    </a>
+    
+</nav>
+
+
+
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        
+        <ul class="footer-links">
+            
+                <li><a href="https://www.foreverblog.cn/go.html#draw" target="_blank" rel="noopener">虫洞</a></li>
+            
+        </ul>
+        
+        <p class="footer-copy">
+            &copy; 2026 <a href="/">Mr.Seaning</a> <span class="footer-dot">·</span> <a href="/feed.xml">RSS</a>
+        </p>
+        
+        
+        <p class="footer-icp">
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow"> 豫ICP备14029761号</a>
+            <span class="footer-icp-dot" aria-hidden="true">●</span>
+            <a href="https://beian.mps.gov.cn/#/query/webSearch?code=41010402000003" target="_blank" rel="noopener nofollow">41010402000003</a>
+        </p>
+        
+    </div>
+</footer>
+
+
+
+
+<aside class="toc-panel open" id="toc-panel" aria-label="文章目录" aria-hidden="false">
+    <div class="toc-panel-title">
+        <span class="toc-title-text">文章目录</span>
+        <button class="toc-close" id="toc-close" type="button" aria-label="关闭文章目录" title="关闭文章目录">&times;</button>
+    </div>
+    <div class="toc-panel-body"><ul class="markdownIt-TOC"><li><a href="#单一职责原则">单一职责原则</a></li><li><a href="#开闭原则">开闭原则</a></li><li><a href="#里氏替换原则">里氏替换原则</a></li><li><a href="#接口隔离原则">接口隔离原则</a></li><li><a href="#依赖倒置原则">依赖倒置原则</a></li><li><a href="#迪米特法则">迪米特法则</a></li><li><a href="#合成复用原则">合成复用原则</a></li><li><a href="#高内聚低耦合">高内聚低耦合</a><ul><li><a href="#高内聚high-cohesion">高内聚（High Cohesion）</a></li><li><a href="#低耦合low-coupling">低耦合（Low Coupling）</a></li></ul></li></ul></div>
+</aside>
+<button class="toc-fab active" id="toc-toggle" type="button" aria-label="隐藏文章目录" aria-expanded="true" aria-controls="toc-panel" title="文章目录">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+
+
+
+<button class="reading-mode-btn" id="reading-mode-toggle" type="button" aria-pressed="false" title="进入阅读模式" aria-label="进入阅读模式">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11a3 3 0 0 1 3 3v15a2.5 2.5 0 0 0-2.5-2.5H4.5A2.5 2.5 0 0 1 2 16V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H17a3 3 0 0 0-3 3v15a2.5 2.5 0 0 1 2.5-2.5h3A2.5 2.5 0 0 0 22 16V5.5Z"/></svg>
+</button>
+<button class="reading-exit" id="reading-exit" type="button" title="退出阅读模式 (Esc)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    <span>退出阅读模式</span>
+</button>
+
+
+<div class="search-overlay" id="search-overlay" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索文章">
+        <div class="search-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            <input class="search-input" id="search-input" type="search" placeholder="搜索文章标题、标签或内容…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+            <button class="search-esc" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+        </div>
+        <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div>
+    </div>
+</div>
+
+
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="回到顶部" title="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+
+<script src="/scripts/app.js" defer></script>
+
+</body>
+</html>
